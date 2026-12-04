@@ -797,6 +797,7 @@ main[data-page] .lead{line-height:1.48!important}
 [data-page] .cr-c+.cr-c{margin-top:6px}
 [data-page] .cr-c i{flex:none;width:8px;height:8px;border-radius:50%}
 }
+@media(max-width:1020px){[data-page] .cr-track{overflow-y:hidden!important;align-items:flex-start}}
 /* ==== TABELA HORARIOS FIM ==== */
 </style>
 <!-- V2 HEAD -->
@@ -1106,11 +1107,11 @@ function marca(i){if(i===atual)return;atual=i;Array.prototype.forEach.call(tabs,
 function altura(){var nav=el.querySelector(".cr-nav");track.style.height=nav&&getComputedStyle(nav).display!=="none"&&cards[atual]?cards[atual].offsetHeight+"px":"";}
 var tmr;function vai(i,suave){i=Math.max(0,Math.min(cards.length-1,i));track.scrollTo({left:cards[i].offsetLeft,behavior:suave?"smooth":"auto"});marca(i);clearTimeout(tmr);tmr=setTimeout(function(){if(lido()!==i)track.scrollLeft=cards[i].offsetLeft;marca(i);},suave?700:0);}
 function lido(){var x=track.scrollLeft,m=0;Array.prototype.forEach.call(cards,function(c,k){if(Math.abs(c.offsetLeft-x)<Math.abs(cards[m].offsetLeft-x))m=k;});return m;}
-var raf;track.addEventListener("scroll",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){marca(lido());});},{passive:true});
+var raf,st;track.addEventListener("scroll",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){marca(lido());});clearTimeout(st);st=setTimeout(function(){atual=-1;marca(lido());},140);},{passive:true});
 Array.prototype.forEach.call(tabs,function(t){t.addEventListener("click",function(){vai(+t.getAttribute("data-i"),true);});});
 Array.prototype.forEach.call(setas,function(b){b.addEventListener("click",function(){vai(atual+parseInt(b.getAttribute("data-dir"),10),true);});});
 var lw=innerWidth;window.addEventListener("resize",function(){if(innerWidth===lw)return;lw=innerWidth;vai(atual,false);altura();});
-var ini=hoje>=0&&hoje<cards.length?hoje:0;marca(-2);vai(ini,false);}
+var ini=hoje>=0&&hoje<cards.length?hoje:0;marca(-2);vai(ini,false);if(window.ResizeObserver){var ro=new ResizeObserver(function(){altura();track.scrollTop=0;});Array.prototype.forEach.call(cards,function(c){ro.observe(c);});}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(altura);}
 (function(){var D=[JJ_SEGQUA,JJ_TERQUI,JJ_SEGQUA,JJ_TERQUI,JJ_SEX,JJ_SAB];cronograma(document.getElementById("j-grade"),[["SEG","Segunda"],["TER","Terça"],["QUA","Quarta"],["QUI","Quinta"],["SEX","Sexta"],["SÁB","Sábado"]].map(function(n,i){return[n[0],n[1],D[i].map(function(a){return[a[0],nomes(a[1]),cor(a[1]),a[1].map(function(k){var t=TURMA[k]||{};return[t.nome||k,t.cor];})];})];}));})();
 Array.prototype.forEach.call(document.querySelectorAll(".carrossel"),function(c){
 var trilho=c.querySelector("[data-carrossel]");if(!trilho)return;
