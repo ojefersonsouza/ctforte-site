@@ -235,8 +235,8 @@ body.menu-open::after{content:'';position:fixed;top:72px;left:0;right:0;bottom:0
 [data-page="sobre"] .seta{width:44px;height:44px;border:1px solid rgba(255,255,255,.25);background:rgba(8,8,10,.55);backdrop-filter:blur(6px);color:#F2F1F0;opacity:.7;cursor:pointer;display:grid;place-items:center;font-size:17px;line-height:1;transition:opacity .16s;pointer-events:auto}
 [data-page="sobre"] .seta:hover{opacity:1}
 [data-page="sobre"] .car-dots{display:flex;gap:8px;justify-content:center;margin-top:20px}
-[data-page="sobre"] .car-dots button{width:8px;height:8px;border-radius:50%;border:none;background:currentColor;opacity:.25;cursor:pointer;padding:0;transition:opacity .2s}
-[data-page="sobre"] .car-dots button.on{opacity:1;background:var(--red)}
+[data-page="sobre"] .car-dots button{width:8px;height:8px;border-radius:50%;border:none;background:rgba(255,255,255,.3);cursor:pointer;padding:0;transition:background-color .35s ease,transform .35s ease}
+[data-page="sobre"] .car-dots button.on{background:var(--red);transform:scale(1.25)}
 @media(max-width:620px){[data-page="sobre"] .trilho figure{flex:0 0 78%}
 [data-page="sobre"] .seta{display:none}}
 [data-page="sobre"] /* conteúdo com 1200px úteis,[data-page="sobre"] alinhado ao header */
@@ -1032,7 +1032,7 @@ window.__v2ok=1;
 
   // ---------- gatilhos de rolagem (como o ScrollTrigger) ----------
   const ponto = (el, txt, vh) => {
-    const [borda, onde] = (txt || 'top 80%').split(' ');
+    const [borda, onde] = (txt || 'top 96%').split(' ');
     const r = el.getBoundingClientRect();
     const y = borda === 'bottom' ? r.bottom : borda === 'center' ? r.top + r.height / 2 : r.top;
     return { y, linha: (parseFloat(onde) / 100) * vh };
@@ -1146,7 +1146,7 @@ window.__v2ok=1;
       larg = titulo.clientWidth;
       s.ultimo = undefined;
     };
-    const s = scrub((vh) => progresso(titulo, 'top 85%', 'bottom 55%', vh), (p) => {
+    const s = scrub((vh) => progresso(titulo, 'top 98%', 'bottom 76%', vh), (p) => {
       const T = p * total;
       letras.forEach((c, i) => {
         const t0 = i * 0.035;
@@ -1196,7 +1196,7 @@ window.__v2ok=1;
     };
     p.style.visibility = 'hidden';
     p.style.opacity = '1';
-    gatilho(p, 'top 80%', entra, sai);
+    gatilho(p, 'top 96%', entra, sai);
   });
 
   // ---------- 6 · títulos dos cards: linhas reveladas por cortina ----------
@@ -1238,7 +1238,7 @@ window.__v2ok=1;
     };
     const sai = () => { feito = false; esconde(); };
     esconde(); texto.style.opacity = '1';
-    gatilho(texto, 'top 80%', entra, sai);
+    gatilho(texto, 'top 96%', entra, sai);
   });
 
   raiz.classList.add('mov-ok');

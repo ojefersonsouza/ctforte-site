@@ -1223,7 +1223,7 @@ window.__v2ok=1;
 
   // ---------- gatilhos de rolagem (como o ScrollTrigger) ----------
   const ponto = (el, txt, vh) => {
-    const [borda, onde] = (txt || 'top 80%').split(' ');
+    const [borda, onde] = (txt || 'top 96%').split(' ');
     const r = el.getBoundingClientRect();
     const y = borda === 'bottom' ? r.bottom : borda === 'center' ? r.top + r.height / 2 : r.top;
     return { y, linha: (parseFloat(onde) / 100) * vh };
@@ -1337,7 +1337,7 @@ window.__v2ok=1;
       larg = titulo.clientWidth;
       s.ultimo = undefined;
     };
-    const s = scrub((vh) => progresso(titulo, 'top 85%', 'bottom 55%', vh), (p) => {
+    const s = scrub((vh) => progresso(titulo, 'top 98%', 'bottom 76%', vh), (p) => {
       const T = p * total;
       letras.forEach((c, i) => {
         const t0 = i * 0.035;
@@ -1387,7 +1387,7 @@ window.__v2ok=1;
     };
     p.style.visibility = 'hidden';
     p.style.opacity = '1';
-    gatilho(p, 'top 80%', entra, sai);
+    gatilho(p, 'top 96%', entra, sai);
   });
 
   // ---------- 6 · títulos dos cards: linhas reveladas por cortina ----------
@@ -1429,7 +1429,7 @@ window.__v2ok=1;
     };
     const sai = () => { feito = false; esconde(); };
     esconde(); texto.style.opacity = '1';
-    gatilho(texto, 'top 80%', entra, sai);
+    gatilho(texto, 'top 96%', entra, sai);
   });
 
   raiz.classList.add('mov-ok');
