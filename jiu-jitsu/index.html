@@ -880,14 +880,19 @@ main[data-page] .lead{line-height:1.48!important}
         <div class="h">Ter e qui · <em>18:30</em></div>
       </div>
       <div class="turma">
+        <div class="nome"><i style="background:#B5AC98"></i><span class="d d-sm">Iniciante/intermediário</span></div>
+        <div class="q">Para quem está começando ou já tem alguns meses de tatame e quer evoluir na base e nas posições.</div>
+        <div class="h">Seg, qua e sex · <em>09:00</em><br>Sex · <em>19:30</em></div>
+      </div>
+      <div class="turma">
         <div class="nome"><i style="background:#9A9A92"></i><span class="d d-sm">Misto</span></div>
-        <div class="q">Todos os níveis juntos, da faixa-branca à preta. É a turma com mais horários na semana.</div>
-        <div class="h">Seg e qua · <em>09:00 · 20:00</em></div>
+        <div class="q">Todos os níveis juntos, da faixa-branca à preta.</div>
+        <div class="h">Seg e qua · <em>20:00</em></div>
       </div>
       <div class="turma">
         <div class="nome"><i style="background:#8A5A2B"></i><span class="d d-sm">Graduados</span></div>
         <div class="q">Da faixa-azul em diante. Treino mais longo, mais detalhe técnico e preparação para o próximo grau.</div>
-        <div class="h">Seg a qui · <em>11:30 · 16:00 · 18:00 · 19:30</em></div>
+        <div class="h">Seg, qua e sex · <em>16:00</em><br>Ter e qui · <em>11:30 · 18:00 · 19:30</em></div>
       </div>
       <div class="turma">
         <div class="nome"><i style="background:#2F2F2F"></i><span class="d d-sm">Submission</span></div>
@@ -895,19 +900,14 @@ main[data-page] .lead{line-height:1.48!important}
         <div class="h">Ter e qui · <em>11:30 · 18:00</em></div>
       </div>
       <div class="turma">
-        <div class="nome"><i style="background:#C0392B"></i><span class="d d-sm">Competição</span></div>
-        <div class="q">Para quem quer lutar campeonato: regras, tempo de luta e estratégia.</div>
-        <div class="h">Seg e qua · <em>18:00</em></div>
-      </div>
-      <div class="turma">
-        <div class="nome"><i style="background:#2F6BE8"></i><span class="d d-sm">Kids</span></div>
+        <div class="nome"><i style="background:#2F6BE8"></i><span class="d d-sm">Infantil</span></div>
         <div class="q">Respeito, foco e disciplina com brincadeira. A criança aprende a treinar com o outro, não contra o outro.</div>
-        <div class="h">Seg a qui · <em>09:00 · 19:00</em></div>
+        <div class="h">Seg e qua · <em>18:00 (A) · 19:00 (B)</em><br>Ter e qui · <em>09:00 (A e B)</em></div>
       </div>
       <div class="turma">
         <div class="nome"><i style="background:#7B4FD0"></i><span class="d d-sm">Juvenil</span></div>
         <div class="q">Para adolescentes: o passo entre a turma infantil e o treino adulto, com colegas da mesma idade.</div>
-        <div class="h">Seg e qua · <em>18:00</em><br>Ter e qui · <em>17:00</em></div>
+        <div class="h">Seg e qua · <em>18:00</em><br>Ter e qui · <em>17:00 (infanto juvenil)</em></div>
       </div>
       <div class="turma">
         <div class="nome"><i style="background:#C6478F"></i><span class="d d-sm">Feminino</span></div>
@@ -1089,7 +1089,7 @@ main[data-page] .lead{line-height:1.48!important}
 </footer>
 </main>
 <script>
-(function(){var TURMA={iniciantes:{cor:"#DED9CC",nome:"Iniciantes"},inicinter:{cor:"#DED9CC",nome:"Iniciante/intermediário"},misto:{cor:"#7C868B",nome:"Misto"},livre:{cor:"#7C868B",nome:"Livre"},kids:{cor:"#3E7BF0",nome:"Kids"},infantilA:{cor:"#3E7BF0",nome:"Infantil A"},infantilB:{cor:"#3E7BF0",nome:"Infantil B"},infantilAB:{cor:"#3E7BF0",nome:"Infantil A e B"},infantojuvenil:{cor:"#9061E0",nome:"Infanto juvenil"},juvenil:{cor:"#9061E0",nome:"Juvenil"},feminino:{cor:"#DB4D9B",nome:"Feminino"},graduados:{cor:"#A8703C",nome:"Graduados"},submission:{cor:"#C9CDD0",nome:"Submission"},competicao:{cor:"#E8483C",nome:"Competição"},aberta:{cor:"#7C868B",nome:"Turma aberta"}};
+(function(){var TURMA={iniciantes:{cor:"#DED9CC",nome:"Iniciantes"},inicinter:{cor:"#B5AC98",nome:"Iniciante/intermediário"},misto:{cor:"#7C868B",nome:"Misto"},livre:{cor:"#7C868B",nome:"Livre"},kids:{cor:"#3E7BF0",nome:"Kids"},infantilA:{cor:"#3E7BF0",nome:"Infantil A"},infantilB:{cor:"#3E7BF0",nome:"Infantil B"},infantilAB:{cor:"#3E7BF0",nome:"Infantil A e B"},infantojuvenil:{cor:"#9061E0",nome:"Infanto juvenil"},juvenil:{cor:"#9061E0",nome:"Juvenil"},feminino:{cor:"#DB4D9B",nome:"Feminino"},graduados:{cor:"#A8703C",nome:"Graduados"},submission:{cor:"#C9CDD0",nome:"Submission"},competicao:{cor:"#E8483C",nome:"Competição"},aberta:{cor:"#7C868B",nome:"Turma aberta"}};
 var JJ_SEGQUA=[["09:00",["inicinter"]],["16:00",["graduados"]],["18:00",["infantilA","juvenil"]],["19:00",["infantilB","feminino"]],["20:00",["misto"]]];
 var JJ_TERQUI=[["06:00",["aberta"]],["09:00",["infantilAB"]],["11:30",["submission","graduados"]],["17:00",["infantojuvenil"]],["18:00",["submission","graduados"]],["18:30",["iniciantes"]],["19:30",["graduados"]]];
 var JJ_SEX=[["09:00",["inicinter"]],["16:00",["graduados"]],["19:30",["inicinter"]]];
