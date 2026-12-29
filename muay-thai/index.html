@@ -1416,3 +1416,10 @@ document.querySelectorAll('[data-page="thai"] .carrossel').forEach(function(c){
 
 </script>
 
+
+<script id="contador-wa">/* contador de cliques no WhatsApp (Growe) */
+(function(){var U='https://kmoygjknejfiaohdaccc.supabase.co/rest/v1/rpc/registrar_clique_whatsapp',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imttb3lnamtuZWpmaWFvaGRhY2NjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTA2Mjg4NTMsImV4cCI6MjEwNjIwNDg1M30.XgE8qEnG9lOE1xZRHPX-a2PyrNtfThtGenOkhjEHHPM';
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="wa.me"],a[href*="api.whatsapp.com"],a[href*="whatsapp://"]');if(!a)return;
+var t=(a.getAttribute('aria-label')||a.innerText||a.title||'').replace(/\s+/g,' ').trim().slice(0,80);
+try{fetch(U,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify({p_site:location.hostname,p_pagina:location.pathname,p_botao:t})}).catch(function(){})}catch(_){}},true);})();
+</script>
